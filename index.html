@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>A Letter I Never Said Out Loud</title>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#0077b6,#38b000,#ffd60a);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.mail{
+    width:55%;
+    height:75vh;
+    background:white;
+    border-radius:20px;
+    box-shadow:0 15px 35px rgba(0,0,0,0.3);
+    padding:30px;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+}
+
+.header{
+    background:#0077b6;
+    color:white;
+    padding:15px;
+    border-radius:12px;
+    text-align:center;
+    font-size:22px;
+    margin-bottom:15px;
+}
+
+.page{
+    display:none;
+    flex:1;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+}
+
+.page.active{
+    display:flex;
+}
+
+h2{
+    color:#0077b6;
+    margin-bottom:15px;
+}
+
+p{
+    max-width:85%;
+    line-height:1.6;
+}
+
+button{
+    padding:10px 20px;
+    margin-top:20px;
+    background:#38b000;
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#0077b6;
+}
+
+input{
+    padding:8px;
+    width:60%;
+    text-align:center;
+    margin-top:10px;
+}
+
+.teddy{
+    font-size:40px;
+    margin-bottom:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="mail">
+<div class="header">💌 A Special Message For You</div>
+
+<!-- Page 1 -->
+<div class="page active" id="page1">
+<div class="teddy">🧸</div>
+<h2>You've Got Mail</h2>
+<button onclick="next(2)">Open</button>
+</div>
+
+<!-- Page 2 -->
+<div class="page" id="page2">
+<div class="teddy">🧸✨</div>
+<h2>Before You Continue...</h2>
+<p>Enter the special date to unlock this letter.</p>
+<input type="text" id="date" placeholder="2082-12-22">
+<button onclick="checkDate()">Unlock</button>
+<p id="error" style="color:red;"></p>
+</div>
+
+<!-- Page 3 -->
+<div class="page" id="page3">
+<div class="teddy">🧸🎂</div>
+<h2>Happy Birthday 🎉</h2>
+<p>Happy Birthday, Khushi! 🎉 Your name itself means happiness, and honestly, you truly bring that into the lives of people around you. I’m really grateful to have you as a friend. From small talks to meaningful conversations, every moment feels easy and genuine with you. I hope this year brings you success in everything you’re working toward, peace in your heart, and countless reasons to smile. Keep being the kind, strong, and beautiful soul you are. You deserve all the good things coming your way.</p>
+<button onclick="next(4)">Continue</button>
+</div>
+
+<!-- Page 4 -->
+<div class="page" id="page4">
+<div class="teddy">🧸</div>
+<h2>Something Important</h2>
+<p>Spending time and sharing moments with you was truly special. But now, things feel different, and I don’t think I should extend this friendship further.</p>
+<button onclick="next(5)">Next</button>
+</div>
+
+<!-- Page 5 -->
+<div class="page" id="page5">
+<div class="teddy">🧸</div>
+<h2>How It All Started</h2>
+<p>Collage start hunda new new faces I was clear j vaye pani new friends sanga testo attach hudaina CR ko lagi election huni kura aayo aani for the first time I noticed you k hai but Hamro kura vanye vako theyena jun normal nai ho!!.</p>
+<button onclick="next(6)">Next</button>
+</div>
+
+<!-- Page 6 -->
+<div class="page" id="page6">
+<div class="teddy">🧸</div>
+<h2>First Conversations</h2>
+<p> Protest bela maile kunai practical garye theyena aani Kasai ko borrow garnu thyo kta haru lai sodhya garya xaina raixa so I asked you hai aani Hamro kura Vayo very much normal 2 days Vayo viber ma hai then exam bela pani kura Vayo aani Dashin paxi vayena
+.</p>
+<button onclick="next(7)">Next</button>
+</div>
+
+<!-- Page 7 -->
+<div class="page" id="page7">
+<div class="teddy">🧸</div>
+<h2>When Teasing Turned Real</h2>
+<p>Maile k kura ko flow flow ma timlai joker vanye you were so angry on me hai but kura sort Vayo j vaye pani
+ Hamro kura hudai gayo hai my friends started to use your name to tease me k hai but I was clear k it’s not possible!!
+</p>
+<button onclick="next(8)">Next</button>
+</div>
+
+<!-- Page 8 -->
+<div class="page" id="page8">
+<div class="teddy">🧸💭</div>
+<h2>Feelings I Didn't Plan</h2>
+<p>  Regular basis ma kura huna thalyo Hamro aani k ho ho Timi Ashim sanga bolya dekhda naramro lagya jasto feel Vayo aani ma Timi sanga boldina vanni lagyo Kina vanye feeling develop hudai thyo I knew, I tried to ignore you but timro reel haru aau thyo aani ma pani pathau theye Derai nai. Hamro na cast milxa na religion but kina pagal vaye hai i don't know.</p>
+<button onclick="next(9)">Next</button>
+</div>
+
+<!-- Page 9 -->
+<div class="page" id="page9">
+<div class="teddy">🧸</div>
+<h2>Comfort & Confusion</h2>
+<p>We started to play game together hai aani Aaja Derai kura Vayo malai ramro lagna thalyo Jaba Timro massage aau thyo Tyo vayera Maile mero insta deactivated garye But you ask to activate it again aani last comfortable feel huna thalyo k Sachi Tyo Karan le garda ma class shift garxu aani dekhdina aani Testo Kai feel hudaina hola face nai hernu na paryo paxi k jasto lagyo malai pani aani Timro massage pani testai aako jasto lagtyo hai Euta Screenshot patha ko theyeuw Maile ignore garna khojya ho but k vanum ma hai 
+</p>
+<button onclick="next(10)">Next</button>
+</div>
+
+<!-- Page 10 -->
+<div class="page" id="page10">
+<div class="teddy">🧸</div>
+<h2>The Thought That Stayed</h2>
+<p>K kura vanxau vanya theyo Timle so ma Aajai Kasto interested vaye Tyo kura ma but Tyo kura sunda tha payo k raixa vanera aani malaiTesto kai lagya theyena Tyo raat tw but tespaxi ka din haru mind ma Tyo nai kura haru khelna lagyo k hai aani k k Tyo kura sochera hasna manlagyo  at the end of the day huni vanya tw kai haina Tyo malai tha xa hai so I decided to step down but Kina ho Kina sakyena timle patha ko pic haru xa Aajai ma sanga profile bata save garya chai haina Timle pathako matra xa hai Tyo pic herxu aani hasxu Aaile pani.</p>
+<button onclick="next(11)">Next</button>
+</div>
+
+<!-- Page 11 -->
+<div class="page" id="page11">
+<div class="teddy">🧸</div>
+<h2>Taking A Step Back</h2>
+<p>I want some time hai 1-2-3 years or more but Kura chai hunxa hola feri Hamro but Aaile ko lagi malai kura nai garnu xaina Timi sanga Kina vanye Tyo nai ho but after taking my time Yedi Hamro feri kura Vayo vanye malai pani bolau abhishek sanga vetna Jada ma pani aauxu hai</p>
+<button onclick="next(12)">Next</button>
+</div>
+
+<!-- Page 12 -->
+<div class="page" id="page12">
+<div class="teddy">🧸</div>
+<h2>I Tried</h2>
+<p>I tried to ignore you hai din ko 100s of time Timro row ma herni gartheye but Aaile herxu but not 100s of time in a single day hai more than 50% time conversations Maile Suru gartheye Then Maile text garna Xaddey aani class ma pani weird behave garera raixu Maile I don’t even notice Aafu le tw Kasari garxa ni hai Tyo pani ho Sarika, Asmita haru aani kta haru le pani vandai theyenext year class split hoss aani Aaja simple hunxa I don’t have to see you Derai nai Vayo vanye CR ko post pani Dravid dinxu aani sakyo kura nai haina tw???  After that kura nai garnu pardaina</p>
+<button onclick="next(13)">Next</button>
+</div>
+
+<!-- Page 13 -->
+<div class="page" id="page13">
+<div class="teddy">🧸📚</div>
+<h2>Focus On Your Dreams</h2>
+<p>Expectation Tyo hai Bina Karan aaba expectations pura Navako ho aaba k garni please Kai kura nasodha malai aaba for now hai  mero number block nagara ma paxi contact garxu like 2-3 barsa paxi 12 end vaye paxi Tyo pani Aaba Neshang sanga jhagada nagarna hai Kina vanye koi hunna tespaxi kura garni sathi.Padhai decline hudai xa time ma Padhna Suru gara paxi garo hunxa navaye  CEE clear garnu parxa paxi eutai hospital ma kam garnu parxa Yedi Dubai ko CEE clear Vayo vanye hai yrdi mero clear vayena vanye i'll run after my dream hai tyo vayo vanye chai you will get to see me faster than CEE clear vaye paxi wala ko hai Yo time period vitra matlab 12 paxi time milayera weight loss garnu Yesto huda tw ramri xau jhan Tyo bela Kasto hunxau hola hai. Aani chasma lagauna na xodda hai ramro dekhinxa Derai nai</p>
+<button onclick="next(14)">Next</button>
+</div>
+
+<!-- Page 14 -->
+<div class="page" id="page14">
+<div class="teddy">🧸</div>
+<h2>One Last Request</h2>
+<p>AT LAST DON’T TEXT ME AAILE KO LAGI BUT BLOCK PANI NAGARA BLOCK VAYE PANI MA NAYA ACCOUNT CHAI BANUDINA JUST TO SEE YOU HAI Yedi Kai kura bujena vanye feri padha hai multiple time Maile try tw garya xu simple word ma lekhni but I know you will now understand at once so multiple time padha aaba ma you massage Kun form ma dinxu tha xaina link create pani garna sakxa aani pen drive ma pani Dina sakxu aaba pen drive payeu vanye j garnu xa gara =pen drive hai vanye link create garna try gardai xu aayo vanye aayo navaye Kai xainaYETTI NAI THYO HAI BYEEEEEEE BYEEEEEE AALU</p>
+<button onclick="next(15)">Next</button>
+</div>
+
+<!-- Page 15 -->
+<div class="page" id="page15">
+<div class="teddy">🧸💛</div>
+<h2>Goodbye, For Now</h2>
+<p>Galti vanya mero nai thyo extectation le garda ho expectation pani k ko tyo kina tyo i don't know hai, be happy in life ramailo garnu, Till +2 I'll see you from a distance hai tespaxi tw na vet hunxa na kunai interaction nai hunxa hamro aani kura back to normal hunxa feri stranger but with not derai but good memories chai hunxa haina tw????
+BYEEEEEEEEEEE BYEEEEEEEEEEE AALUUUUUU!!!!!!! 
+</p>
+</div>
+
+</div>
+
+<script>
+function next(n){
+let pages=document.querySelectorAll(".page");
+pages.forEach(p=>p.classList.remove("active"));
+document.getElementById("page"+n).classList.add("active");
+}
+
+function checkDate(){
+let d=document.getElementById("date").value;
+if(d==="2082-12-22"){
+next(3);
+}else{
+document.getElementById("error").innerText="Wrong date! Try again.";
+}
+}
+</script>
+
+</body>
+</html>
